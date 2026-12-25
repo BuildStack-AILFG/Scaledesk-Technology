@@ -28,7 +28,51 @@ async function api(url, method = "GET", body) {
   return data;
 }
 
-export default function CertificatesAdmin() {
+function SignatureCard({ initialSignature }) {
+  const [signature, setSignature] = useState(initialSignature);
+  const [message, setMessage] = useState("");
+
+  const upload = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setMessage("Saving...");
+    try {
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("Could not read this file."));
+        reader.readAsDataURL(file);
+      });
+      await api("/api/admin/certificates/signature", "PUT", { dataUrl });
+      setSignature(dataUrl);
+      setMessage("Signature saved. It now appears on every certificate.");
+    } catch (err) {
+      setMessage(err.message);
+    }
+  };
+
+  return (
+    <div className="mt-6 border border-zinc-800 bg-zinc-900 p-6">
+      <h2 className="text-base font-semibold">Signature</h2>
+      {signature ? (
+        // eslint-disable-next-line @next/next/no-img-element -- data URL from the database
+        <img src={signature} alt="Current signature" className="mt-4 h-20 w-full bg-white object-contain p-2" />
+      ) : (
+        <p className="mt-1 text-sm text-amber-400">No signature yet. Upload it once to add it to every certificate.</p>
+      )}
+      <label className="mt-4 block cursor-pointer border border-zinc-700 py-2.5 text-center text-sm font-semibold text-zinc-300 focus-within:border-[#2F80FF] hover:text-white">
+        {signature ? "Replace signature" : "Upload signature"}
+        <input type="file" accept="image/png,image/jpeg" onChange={upload} className="sr-only" />
+      </label>
+      <p role="status" className="mt-3 text-sm text-zinc-400">
+        {message}
+      </p>
+    </div>
+  );
+}
+
+export default function CertificatesAdmin({ initialSignature }) {
   const [certificates, setCertificates] = useState([]);
   const [form, setForm] = useState(EMPTY);
   const [query, setQuery] = useState("");
@@ -106,7 +150,8 @@ export default function CertificatesAdmin() {
       </header>
 
       <main className="mx-auto grid max-w-[1400px] gap-8 px-6 py-8 lg:grid-cols-[360px_1fr]">
-        <section className="h-fit border border-zinc-800 bg-zinc-900 p-6">
+        <div>
+        <section className="border border-zinc-800 bg-zinc-900 p-6">
           <h2 className="text-base font-semibold">Issue a certificate</h2>
           <p className="mb-5 mt-1 text-sm text-zinc-500">The number and QR code are created automatically.</p>
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -132,6 +177,8 @@ export default function CertificatesAdmin() {
             </button>
           </form>
         </section>
+        <SignatureCard initialSignature={initialSignature} />
+        </div>
 
         <section>
           <div aria-live="polite">

@@ -1,7 +1,6 @@
 import { BadgeCheck, CircleAlert, CircleX, ShieldX } from "lucide-react";
 import Link from "next/link";
 import { connection } from "next/server";
-import VerifyForm from "../../components/certificates/VerifyForm";
 import { ISSUER, findCertificateByCode, formatDate } from "../../../lib/certificates";
 import { buildPageMetadata } from "../../../lib/seo/metadata";
 
@@ -31,7 +30,7 @@ const RESULTS = {
     Icon: CircleX,
     tone: "border-red-200 bg-red-50 text-red-800",
     title: "Certificate not found",
-    text: "We have no certificate with this code. Check the code for typing mistakes and try again.",
+    text: "We have no record of this certificate. Scan the QR code again. If you see this message again, do not accept the certificate.",
   },
   unavailable: {
     Icon: CircleAlert,
@@ -111,22 +110,19 @@ export default async function VerifyResultPage({ params }) {
                 </p>
               </>
             ) : (
-              <>
-                <VerifyForm defaultValue={code.slice(0, 20)} />
-                <p className="mt-5 text-[14px] leading-relaxed text-sd-muted">
+                <p className="text-[14px] leading-relaxed text-sd-muted">
                   Need help? Write to{" "}
                   <a className="font-semibold text-sd-blue hover:underline" href={`mailto:${ISSUER.email}`}>
                     {ISSUER.email}
                   </a>
                   .
                 </p>
-              </>
             )}
           </div>
         </div>
         {certificate && (
           <Link href="/verify" className="mt-6 inline-block text-[15px] font-semibold text-sd-blue hover:underline">
-            Verify another certificate
+            How to verify a certificate
           </Link>
         )}
       </div>

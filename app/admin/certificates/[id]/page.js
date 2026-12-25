@@ -1,11 +1,14 @@
 /* eslint-disable @next/next/no-img-element -- print artwork: must not be resized or lazy-loaded */
+import { Great_Vibes } from "next/font/google";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import QRCode from "qrcode";
 import PrintButton from "../../../components/certificates/PrintButton";
-import { ISSUER, formatDate, getCertificateById } from "../../../../lib/certificates";
+import { ISSUER, formatDate, getCertificateById, getSignature } from "../../../../lib/certificates";
 import { getAdminSession } from "../../../../lib/session";
 import "./certificate.css";
+
+const cursive = Great_Vibes({ subsets: ["latin"], weight: "400" });
 
 // The browser uses the page title as the PDF file name.
 export async function generateMetadata({ params }) {
@@ -18,6 +21,7 @@ export default async function CertificatePrintPage({ params }) {
   if (!(await getAdminSession())) redirect("/admin");
   const c = await getCertificateById((await params).id);
   if (!c) notFound();
+  const signature = await getSignature();
 
   const qr = await QRCode.toString(c.verifyUrl, {
     type: "svg",
@@ -55,7 +59,7 @@ export default async function CertificatePrintPage({ params }) {
 
           <div className="cert-body">
             <p className="cert-intro">This is to certify that</p>
-            <p className={`cert-name ${nameSize}`}>{c.internName}</p>
+            <p className={`cert-name ${cursive.className} ${nameSize}`}>{c.internName}</p>
             <p>
               has successfully completed an internship as <b>{c.designation}</b> in the <b>{c.department}</b> department
               of {ISSUER.name}, from <b className="cert-date">{formatDate(c.startDate)}</b> to{" "}
@@ -74,19 +78,25 @@ export default async function CertificatePrintPage({ params }) {
               <p className="cert-small">Place: {ISSUER.place}</p>
             </div>
             <div className="cert-qr">
-              <div role="img" aria-label="Verification QR code" dangerouslySetInnerHTML={{ __html: qr }} />
+              {/* The link also works when the QR code is clicked in the saved PDF. */}
+              <a
+                href={c.verifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Verify this certificate"
+                dangerouslySetInnerHTML={{ __html: qr }}
+              />
               <p>Scan to verify</p>
             </div>
             <div className="cert-sign">
-              <p className="cert-value">&nbsp;</p>
+              {signature ? <img className="cert-signature" src={signature} alt="Signature" /> : null}
               <p className="cert-rule">{ISSUER.signatory}</p>
               <p className="cert-small">{ISSUER.signatoryTitle}</p>
             </div>
           </div>
           <p className="cert-ids">
-            <b>Certificate No.:</b> {c.certificateNo} <b>Verification code:</b> {c.code} <b>CIN:</b> {ISSUER.cin}
+            <b>Certificate No.:</b> {c.certificateNo} <b>CIN:</b> {ISSUER.cin}
           </p>
-          <p className="cert-verify">Verify at {ISSUER.website}/verify</p>
         </article>
       </div>
     </div>
