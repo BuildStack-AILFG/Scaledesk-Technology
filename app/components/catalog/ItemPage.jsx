@@ -24,7 +24,9 @@ import { pageGraph } from "../../../lib/seo/schema";
 /** Rotating icons for capability cards (the data has names, not icons). */
 const CAP_ICONS = [Zap, Layers, BarChart3, Users, Plug, Bell, Lock, Sparkles, Check];
 
-export default function ItemPage({ item, type, parent, kindLabel, related, industries, seo }) {
+export default function ItemPage({ item: raw, type, parent, kindLabel, related, industries, seo }) {
+  // Prices are not shown publicly: drop cost questions from the FAQ (and its JSON-LD).
+  const item = { ...raw, faqs: (raw.faqs ?? []).filter((f) => !/₹|how much does it cost/i.test(JSON.stringify(f))) };
   const isAgent = type === "agent";
   const subnav = [
     { id: "features", label: "What it does" },
@@ -75,11 +77,32 @@ export default function ItemPage({ item, type, parent, kindLabel, related, indus
               <div className="sd-enter" style={{ "--d": "160ms" }}>
                 <p className="sd-lead mt-6 max-w-[600px]">{item.heroLead}</p>
               </div>
+              {item.channels?.length > 0 && (
+                <ul className="sd-enter mt-6 flex flex-wrap gap-2" style={{ "--d": "200ms" }} aria-label="Channels">
+                  {item.channels.map((c) => (
+                    <li
+                      key={c}
+                      className="rounded-full border border-sd-line-strong bg-white px-3 py-1 text-[13.5px] font-medium text-sd-body"
+                    >
+                      <span>{c}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
               <div className="sd-enter mt-9 flex flex-wrap items-center gap-3" style={{ "--d": "240ms" }}>
-                <Link href="/contact" className="sd-btn sd-btn-primary">
-                  Talk to our experts
+                {item.trial ? (
+                  <SmartLink href={item.trial.href} external className="sd-btn sd-btn-primary sd-btn-plain" data-track="start_trial">
+                    {item.trial.label}
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </SmartLink>
+                ) : null}
+                <Link
+                  href={`/contact?topic=${item.trial ? "demo" : "sales"}&product=${item.slug}`}
+                  className={`sd-btn ${item.trial ? "sd-btn-outline sd-btn-plain" : "sd-btn-primary"}`}
+                >
+                  {item.trial ? "Book a demo" : "Talk to our experts"}
                 </Link>
-                {item.appUrl && (
+                {!item.trial && item.appUrl && (
                   <SmartLink href={item.appUrl} external className="sd-btn sd-btn-outline sd-btn-plain">
                     Open {item.name}
                     <ArrowUpRight size={16} className="text-sd-faint" aria-hidden="true" />
@@ -100,7 +123,7 @@ export default function ItemPage({ item, type, parent, kindLabel, related, indus
           <div className="sd-container">
             <Reveal className="mb-12 max-w-[720px]">
               <p className="sd-label">What it does</p>
-              <h2 className="sd-h2 mt-4">Built to help you sell more</h2>
+              <h2 className="sd-h2 mt-4">{item.featuresTitle ?? "Built to help your business grow"}</h2>
             </Reveal>
             <Reveal delay={80}>
               <FeatureTabs features={item.features} accent={item.accent} />
@@ -166,6 +189,7 @@ export default function ItemPage({ item, type, parent, kindLabel, related, indus
         </section>
 
         {isAgent && <GuardrailsBand id="control" />}
+
 
         <section className="bg-white sd-section-tight">
           <div className="sd-container grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">

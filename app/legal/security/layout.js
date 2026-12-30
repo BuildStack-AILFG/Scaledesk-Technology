@@ -3,8 +3,7 @@ import { buildPageMetadata } from "../../../lib/seo/metadata";
 export const metadata = buildPageMetadata({
   title: "Security",
   seoTitle: "Security | ScaleDesk Technology",
-  metaDescription:
-    "ScaleDesk Technology security practices — infrastructure protection, application security, data encryption, access controls, and incident response for enterprise products.",
+  metaDescription: "How ScaleDesk protects data in its products and how to report a security vulnerability.",
   path: "/legal/security",
   primaryKeyword: "ScaleDesk Security",
 });

@@ -290,6 +290,11 @@ function ApplicationRow({ app, onStatusChange, onOnboard, onManageEmployee }) {
           <Detail label="CGPA" value={app.cgpa} />
           <Detail label="10th" value={app.marks10th} />
           <Detail label="12th" value={app.marks12th} />
+          <Detail label="Current role" value={app.currentRole} />
+          <Detail label="Experience (years)" value={app.experienceYears} />
+          <Detail label="Notice period" value={app.noticePeriod} />
+          <Detail label="Expected CTC" value={app.expectedCtc} />
+          <Detail label="LinkedIn / GitHub" value={app.profileUrl} />
           <div className="md:col-span-3">
             <Detail label="Why join us" value={app.whyJoinUs} />
           </div>

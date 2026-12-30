@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Check } from "lucide-react";
-import { fill, tone } from "../../../lib/images";
+import { fill, frameRatio, tone } from "../../../lib/images";
 
 /**
  * Tabbed feature section: feature titles on the left, the active feature's copy
@@ -73,7 +73,7 @@ export default function FeatureTabs({ features, accent = "#0a5fbe" }) {
             ))}
           </ul>
         </div>
-        <div className={`relative aspect-[4/3] overflow-hidden rounded-[14px] ${tone(f.photo)}`}>
+        <div style={{ aspectRatio: frameRatio(f.photo) }} className={`relative overflow-hidden rounded-[14px] ${tone(f.photo)}`}>
           <Image key={f.photo} {...fill(f.photo, "center 35%")} sizes="(min-width: 768px) 30vw, 92vw" />
         </div>
       </div>

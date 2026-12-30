@@ -90,10 +90,14 @@ export default function CareersPage() {
             <Reveal className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
               <div>
                 <p className="sd-label">Open roles</p>
-                <h2 className="sd-h2 mt-4">Find your next role</h2>
+                <h2 className="sd-h2 mt-4">{OPPORTUNITIES.length} open roles</h2>
+                <p className="sd-lead mt-3">
+                  {OPPORTUNITIES.filter((j) => j.type === "Full-time").length} full-time and{" "}
+                  {OPPORTUNITIES.filter((j) => j.type === "Internship").length} internships, all remote.
+                </p>
               </div>
               <Link href="/careers/opportunities" className="sd-btn sd-btn-outline shrink-0">
-                See all roles
+                See all {OPPORTUNITIES.length} roles
               </Link>
             </Reveal>
             <ul className="mt-12 flex flex-col gap-3">

@@ -1,6 +1,6 @@
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-  siteUrl: "https://scaledesktechnology.com",
+  siteUrl: "https://www.scaledesktechnology.com",
   generateRobotsTxt: false,
   generateIndexSitemap: true,
   sitemapSize: 5000,
@@ -16,7 +16,7 @@ module.exports = {
   additionalPaths: async () => {
     const { getAllSitemapEntries } = await import("./lib/seo/sitemap-urls.js");
     return getAllSitemapEntries().map((entry) => ({
-      loc: entry.url.replace("https://scaledesktechnology.com", ""),
+      loc: entry.url.replace("https://www.scaledesktechnology.com", ""),
       changefreq: entry.changeFrequency,
       priority: entry.priority,
       lastmod: entry.lastModified.toISOString(),

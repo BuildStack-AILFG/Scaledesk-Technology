@@ -21,12 +21,12 @@ export default function SiteShell({ nav, children }) {
       <div data-shell="corporate" className="flex min-h-screen flex-col bg-white">
         {/* Scroll-reveal hides elements via CSS; without JS, show everything. */}
         <noscript>
-          <style>{`[data-shell="corporate"] .sd-reveal{opacity:1!important;transform:none!important}`}</style>
+          <style>{`[data-shell="corporate"] .sd-reveal,[data-shell="corporate"] .sd-journey>li{opacity:1!important;transform:none!important}[data-shell="corporate"] .sd-draw-line{stroke-dashoffset:0!important}[data-shell="corporate"] [data-fx]{opacity:1!important;transform:none!important;filter:none!important}`}</style>
         </noscript>
         {/* First focusable element: lets keyboard users jump past the header. */}
         <a
           href="#main"
-          className="sr-only rounded-xl bg-sd-navy px-5 py-3 text-[15px] font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60]"
+          className="sr-only rounded-xl bg-sd-navy px-5 py-3 text-[14px] font-medium text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60]"
         >
           Skip to content
         </a>

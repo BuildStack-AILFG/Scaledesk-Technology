@@ -1,0 +1,47 @@
+/* Shared shell: the light header, menus and navy footer on every public page, plus the colours the
+   landing page (.sdl) shares with them. Page bodies use app/corporate.css. */
+[data-shell="corporate"] > :is(header, footer),
+[data-shell="corporate"] .sdl {
+  font-family: var(--font-body), system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: var(--sd-body);
+  --navy: #0b2230;
+  --teal: #1d6a72;
+  --rule: #d8e0e9;
+  --sd-bg: #fff; --sd-card: #fff; --sd-surface: #f4f7fa; --sd-raised: #fff;
+  --sd-violet: var(--navy); --sd-violet-hi: var(--teal); --sd-glow: transparent;
+  --sd-ink: var(--navy); --sd-body: #465870; --sd-muted: #5c6d83; --sd-faint: #8494a7;
+  --sd-line: #e4eaf0; --sd-line-strong: #cfd9e3;
+  --color-sd-bg: #fff; --color-sd-card: #fff; --color-sd-surface: #f4f7fa;
+  --color-sd-violet: var(--navy); --color-sd-violet-hi: var(--teal);
+  --color-sd-ink: var(--navy); --color-sd-body: #465870; --color-sd-muted: #5c6d83; --color-sd-faint: #8494a7;
+  --color-sd-line: #e4eaf0; --color-sd-line-strong: #cfd9e3;
+}
+[data-shell="corporate"] .sdl ::selection { background: #c9e3e6; color: #0b2230; }
+[data-shell="corporate"] :is(header, footer, .sdl) :focus-visible { outline: 2px solid var(--teal); }
+/* Never add backdrop-filter here: it would trap the full-screen phone menu inside the header bar. */
+[data-shell="corporate"] > header { --color-white: var(--navy); background: #fff; }
+[data-shell="corporate"] > header .sd-mega { background: #fff; box-shadow: 0 30px 50px -30px rgba(11, 34, 48, .25); }
+[data-shell="corporate"] > header .sd-gradient-card { --color-white: #fff; --color-sd-violet: var(--teal); background: var(--navy); color: #fff; }
+[data-shell="corporate"] > header nav :is(button, a) { font-size: 14.5px; text-transform: none; letter-spacing: 0; }
+[data-shell="corporate"] > header nav :is(button, a) > span:first-child { display: none; }
+[data-shell="corporate"] > header nav span { box-shadow: none; }
+[data-shell="corporate"] .sd-logo { color: #002d6b; }
+[data-shell="corporate"] .sd-logo-word { font-family: var(--font-logo), system-ui, sans-serif; font-weight: 700; line-height: .8; letter-spacing: -.01em; }
+[data-shell="corporate"] .sd-logo-word > span { color: #0c9fa3; }
+[data-shell="corporate"] :is(.sdl, .sdl-shell) .sd-btn { gap: 8px; font-size: 14px; font-weight: 500; letter-spacing: 0; box-shadow: none; transform: none; min-height: 46px; border-radius: 999px; padding-inline: 24px; }
+[data-shell="corporate"] :is(.sdl, .sdl-shell) .sd-btn::after { display: none; }
+[data-shell="corporate"] :is(.sdl, .sdl-shell) .sd-btn-sm { font-size: 13px; min-height: 38px; }
+[data-shell="corporate"] :is(.sdl, .sdl-shell) :is(.sd-btn-primary, .sd-btn-violet) { background: var(--navy); border-color: var(--navy); color: #fff; }
+[data-shell="corporate"] :is(.sdl, .sdl-shell) :is(.sd-btn-primary, .sd-btn-violet):hover { background: #1c4254; border-color: #1c4254; box-shadow: none; }
+[data-shell="corporate"] :is(.sdl, .sdl-shell) .sd-btn-outline { background: #fff; border-color: #b9c6d4; color: var(--navy); }
+[data-shell="corporate"] :is(.sdl, .sdl-shell) .sd-btn-outline:hover { background: #fff; border-color: var(--navy); }
+
+[data-shell="corporate"] > footer {
+  --color-sd-bg: #071821; --color-sd-body: #b8c6d6; --color-sd-muted: #93a6bb;
+  --color-sd-line: rgba(255, 255, 255, .1); --color-sd-line-strong: rgba(255, 255, 255, .16);
+  --color-sd-violet: #1a7f8b; --color-sd-violet-hi: #8fcbd1;
+}
+[data-shell="corporate"] > footer > [aria-hidden] { display: none; }
+[data-shell="corporate"] > footer .sd-logo { color: #fff; }
+[data-shell="corporate"] > footer .sd-logo-word > span { color: #2cc4c7; }
+[data-shell="corporate"] > footer .sd-logo-blue { fill: #3d8fe8; }
+

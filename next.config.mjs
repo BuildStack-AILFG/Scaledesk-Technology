@@ -1,3 +1,22 @@
+const WIDGET = "https://wap-production-ce44.up.railway.app";
+const isDev = process.env.NODE_ENV !== "production";
+/** Content-Security-Policy. Next inlines its bootstrap scripts and styles, hence 'unsafe-inline'. */
+const CSP = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline' ${isDev ? "'unsafe-eval' " : ""}${WIDGET} https://va.vercel-scripts.com`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  `connect-src 'self' ${WIDGET} ${WIDGET.replace("https", "wss")} https://vitals.vercel-insights.com https://va.vercel-scripts.com`,
+  `frame-src 'self' ${WIDGET}`,
+  "media-src 'self' blob: https:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+  "upgrade-insecure-requests",
+].join("; ");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -22,6 +41,7 @@ const nextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          { key: "Content-Security-Policy", value: CSP },
         ],
       },
       {
@@ -42,6 +62,8 @@ const nextConfig = {
   async redirects() {
     return [
       // ── Renamed products ─────────────────────────────────────────
+      // Pricing is not shown publicly; send old links to the sales enquiry form (temporary, easy to undo).
+      { source: "/pricing", destination: "/contact?topic=sales", permanent: false },
       { source: "/products/scaledesk-hrm", destination: "/products/peopleforgrow", permanent: true },
       { source: "/hrm", destination: "/products/peopleforgrow", permanent: true },
       { source: "/scaledesk-hrm", destination: "/products/peopleforgrow", permanent: true },

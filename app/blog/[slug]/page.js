@@ -36,7 +36,7 @@ export async function generateMetadata({ params }) {
     publishedTime: post.date,
     modifiedTime: post.updated,
     section: cat.name,
-    authors: [{ name: SITE.name, url: absoluteUrl("/about") }],
+    authors: [{ name: "ScaleDesk Editorial Team", url: absoluteUrl("/about") }],
   });
 }
 
@@ -66,7 +66,7 @@ export default async function PostPage({ params }) {
       datePublished: post.date,
       dateModified: post.updated,
       image: absoluteUrl(IMG[cat.image]?.src ?? SITE.defaultOgImage),
-      authorName: SITE.name,
+      authorName: "ScaleDesk Editorial Team",
       section: cat.name,
       keywords: post.tags,
       wordCount: post.words,
@@ -85,7 +85,7 @@ export default async function PostPage({ params }) {
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-sd-navy font-display text-[12px] font-bold text-white">
                 SD
               </span>
-              <span className="font-medium text-sd-ink">ScaleDesk Technology</span>
+              <span className="font-medium text-sd-ink">ScaleDesk Editorial Team</span>
             </span>
             <span aria-hidden="true" className="text-sd-faint">
               &middot;

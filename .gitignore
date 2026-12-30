@@ -44,3 +44,9 @@ next-env.d.ts
 /data/uploads/
 /data/applications.json
 /data/applicants.json
+
+# local-only lead scraper tool (never pushed — internal use only)
+/app/getleads/
+/app/api/getleads/
+/lib/getleads/
+/leads-data/

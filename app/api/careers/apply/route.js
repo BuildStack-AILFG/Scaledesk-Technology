@@ -15,7 +15,12 @@ export async function POST(request) {
     const resumeFile = formData.get("resume");
     const confirmPassword = String(formData.get("confirmPassword") ?? "").trim();
 
-    const validationError = validateApplicationPayload(payload);
+    const job = getJobById(payload.jobId);
+    if (!job) {
+      return NextResponse.json({ error: "Invalid job opening." }, { status: 404 });
+    }
+
+    const validationError = validateApplicationPayload(payload, job);
     if (validationError) {
       return NextResponse.json({ error: validationError }, { status: 400 });
     }
@@ -27,11 +32,6 @@ export async function POST(request) {
 
     if (payload.password !== confirmPassword) {
       return NextResponse.json({ error: "Passwords do not match." }, { status: 400 });
-    }
-
-    const job = getJobById(payload.jobId);
-    if (!job) {
-      return NextResponse.json({ error: "Invalid job opening." }, { status: 404 });
     }
 
     if (payload.jobTitle !== job.title) {

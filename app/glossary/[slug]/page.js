@@ -9,6 +9,8 @@ import { getGlossaryTerm, getGlossarySlugs } from "../../../lib/seo/glossary";
 import { buildPageMetadata } from "../../../lib/seo/metadata";
 import { pageGraph } from "../../../lib/seo/schema";
 import { PLATFORMS } from "../../../lib/catalog/platforms";
+import { getService } from "../../../lib/seo/services";
+import { GLOSSARY_DETAILS } from "../../../lib/seo/glossary-details";
 
 const TERM_ACCENTS = ["#00A3B0", "#7C4DFF", "#E58A00", "#1F9D55", "#C13584", "#0A5FBE"];
 
@@ -45,13 +47,19 @@ export default async function GlossaryTermPage({ params }) {
     page: { title: term.seoTitle, description: term.metaDescription, path },
   });
 
+  const details = GLOSSARY_DETAILS[slug];
   const relatedTerms = (term.relatedTerms ?? []).map((s) => getGlossaryTerm(s)).filter(Boolean);
   const relatedServices = (term.relatedServices ?? []).map((href) => {
     const slug = href.split("/").pop();
     const platform = PLATFORMS.find((p) => p.slug === slug);
+    const service = href.startsWith("/services/") ? getService(slug) : null;
     return {
       href,
-      label: platform ? `${platform.name} ${platform.kind}` : slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" "),
+      label: platform
+        ? `${platform.name} ${platform.kind}`
+        : service
+          ? service.title
+          : slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" "),
     };
   });
 
@@ -106,6 +114,40 @@ export default async function GlossaryTermPage({ params }) {
               </Reveal>
             )}
           </div>
+
+          {details && (
+            <div className="sd-container mt-14 grid gap-10 lg:grid-cols-[1.3fr_1fr]">
+              <Reveal as="article" className="max-w-[720px]">
+                <h2 className="font-display text-[clamp(22px,2vw,28px)] font-bold tracking-tight text-sd-ink">{term.term}, explained</h2>
+                {details.body.map((p) => (
+                  <p key={p.slice(0, 32)} className="mt-4 text-[17px] leading-relaxed text-sd-body">
+                    {p}
+                  </p>
+                ))}
+              </Reveal>
+              <Reveal delay={80} className="space-y-6">
+                {details.examples?.length > 0 && (
+                  <div className="sd-card p-7">
+                    <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-sd-teal-dark">Where you see it</p>
+                    <ul className="mt-4 space-y-3">
+                      {details.examples.map((x) => (
+                        <li key={x} className="flex items-start gap-3 text-[15.5px] leading-relaxed text-sd-body">
+                          <span className="mt-[9px] h-[6px] w-[6px] shrink-0 rounded-full bg-sd-teal" aria-hidden="true" />
+                          {x}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {details.scaledesk && (
+                  <div className="sd-card p-7">
+                    <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-sd-teal-dark">At ScaleDesk</p>
+                    <p className="mt-3 text-[15.5px] leading-relaxed text-sd-body">{details.scaledesk}</p>
+                  </div>
+                )}
+              </Reveal>
+            </div>
+          )}
 
           {relatedTerms.length > 0 && (
             <div className="sd-container mt-16">

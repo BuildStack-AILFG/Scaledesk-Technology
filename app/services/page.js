@@ -56,9 +56,9 @@ export default function ServicesHubPage() {
       <main>
         <PageHero
           crumbs={crumbs}
-          label="Expert services"
-          title="Expert services to help you sell more"
-          lead="Alongside our own platforms, our team plans, builds and runs custom technology for your business, from AI and automation to software, cloud and data."
+          label="Engineering services"
+          title="Automation and engineering, end to end"
+          lead="One team that designs, builds and runs the technology your business depends on: AI agents and automation, custom software, cloud, data and design."
         />
         <HubList groups={groups} variant="panels" />
         <HomeCta />

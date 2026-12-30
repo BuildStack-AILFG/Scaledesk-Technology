@@ -1,7 +1,10 @@
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { DM_Sans, Inter, Lato, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
+import TrackClicks from "./components/shell/TrackClicks";
 import "./globals.css";
 import "./corporate.css";
+import "./components/shell/shell.css";
 import SiteShell from "./components/shell/SiteShell";
 import JsonLd from "./components/seo/JsonLd";
 import { buildPageMetadata } from "../lib/seo/metadata";
@@ -25,6 +28,21 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+// Logo wordmark only.
+const lato = Lato({
+  subsets: ["latin"],
+  weight: "700",
+  variable: "--font-logo",
+  display: "swap",
+});
+
+// Header, footer and landing page.
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-body",
+  display: "swap",
+});
 
 export const metadata = buildPageMetadata({
   title: "Products That Grow Your Business — AI Agents & Platforms",
@@ -48,7 +66,7 @@ export const metadata = buildPageMetadata({
 
 /** Browser UI colour and scaling. */
 export const viewport = {
-  themeColor: "#0A2F6B",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
@@ -59,10 +77,8 @@ export default function RootLayout({ children }) {
   const nav = getNavData();
 
   return (
-    <html lang="en" className={`h-full antialiased ${inter.variable} ${jakarta.variable}`}>
+    <html lang="en" className={`h-full antialiased ${inter.variable} ${jakarta.variable} ${dmSans.variable} ${lato.variable}`}>
       <head>
-        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://images.unsplash.com" />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
         <link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title="ScaleDesk Blog" />
       </head>
@@ -71,6 +87,9 @@ export default function RootLayout({ children }) {
       >
         <JsonLd data={siteGraph()} />
         <SiteShell nav={nav}>{children}</SiteShell>
+        {/* Cookieless page-view analytics (no personal data, no consent banner needed). */}
+        <Analytics />
+        <TrackClicks />
         {/* Third-party chat widget. Was previously placed directly under <html>
             (invalid markup); same script, now loaded via next/script. */}
         <Script

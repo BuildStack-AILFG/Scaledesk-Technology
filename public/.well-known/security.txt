@@ -1,0 +1,6 @@
+Contact: mailto:security@scaledesktechnology.com
+Contact: mailto:contact@scaledesktechnology.com
+Expires: 2027-10-10T00:00:00.000Z
+Preferred-Languages: en, hi
+Canonical: https://www.scaledesktechnology.com/.well-known/security.txt
+Policy: https://www.scaledesktechnology.com/legal/security

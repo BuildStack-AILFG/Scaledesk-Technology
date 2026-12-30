@@ -12,6 +12,11 @@ const INITIAL_FORM = {
   marks12th: "",
   collegeName: "",
   cgpa: "",
+  currentRole: "",
+  experienceYears: "",
+  noticePeriod: "",
+  expectedCtc: "",
+  profileUrl: "",
   whyJoinUs: "",
   password: "",
   confirmPassword: "",
@@ -48,6 +53,7 @@ const inputClass =
   "w-full rounded-xl border border-sd-line-strong bg-white px-4 py-3 text-[16px] text-sd-ink placeholder-sd-muted shadow-[0_1px_2px_rgba(11,27,51,0.04)] transition-[border-color,box-shadow] focus:border-sd-blue focus:shadow-[0_0_0_4px_rgba(10,95,190,0.12)] focus:outline-none";
 
 export default function JobApplicationForm({ job }) {
+  const intern = /intern/i.test(`${job?.type ?? ""} ${job?.title ?? ""}`);
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [resume, setResume] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -211,14 +217,38 @@ export default function JobApplicationForm({ job }) {
         </div>
       </FormSection>
 
+      {!intern && (
+        <FormSection title="Experience" description="A few quick facts so we can match you to the right conversation.">
+          <div className="grid md:grid-cols-2 gap-5">
+            <Field label="Current role and company">
+              <input type="text" name="currentRole" value={formData.currentRole} onChange={handleChange} placeholder="e.g. Backend Engineer at Acme" className={inputClass} />
+            </Field>
+            <Field label="Years of experience" required>
+              <input required type="text" inputMode="decimal" name="experienceYears" value={formData.experienceYears} onChange={handleChange} placeholder="e.g. 4" className={inputClass} />
+            </Field>
+            <Field label="Notice period" required>
+              <input required type="text" name="noticePeriod" value={formData.noticePeriod} onChange={handleChange} placeholder="e.g. 30 days, or immediate" className={inputClass} />
+            </Field>
+            <Field label="Expected CTC">
+              <input type="text" name="expectedCtc" value={formData.expectedCtc} onChange={handleChange} placeholder="e.g. ₹18 LPA" className={inputClass} />
+            </Field>
+            <div className="md:col-span-2">
+              <Field label="LinkedIn, GitHub or portfolio link" hint="Optional, but it helps">
+                <input type="url" name="profileUrl" value={formData.profileUrl} onChange={handleChange} placeholder="https://" className={inputClass} />
+              </Field>
+            </div>
+          </div>
+        </FormSection>
+      )}
+
+      {intern && (
       <FormSection
         title="Education"
         description="Share your academic background. Percentage or CGPA format is accepted."
       >
         <div className="grid md:grid-cols-2 gap-5">
-          <Field label="10th grade marks" required hint="e.g. 85% or 8.5 CGPA">
+          <Field label="10th grade marks" hint="Optional. e.g. 85% or 8.5 CGPA">
             <input
-              required
               type="text"
               name="marks10th"
               value={formData.marks10th}
@@ -227,9 +257,8 @@ export default function JobApplicationForm({ job }) {
               className={inputClass}
             />
           </Field>
-          <Field label="12th grade marks" required hint="e.g. 88% or 8.8 CGPA">
+          <Field label="12th grade marks" hint="Optional. e.g. 88% or 8.8 CGPA">
             <input
-              required
               type="text"
               name="marks12th"
               value={formData.marks12th}
@@ -260,8 +289,14 @@ export default function JobApplicationForm({ job }) {
               className={inputClass}
             />
           </Field>
+          <div className="md:col-span-2">
+            <Field label="LinkedIn, GitHub or portfolio link" hint="Optional">
+              <input type="url" name="profileUrl" value={formData.profileUrl} onChange={handleChange} placeholder="https://" className={inputClass} />
+            </Field>
+          </div>
         </div>
       </FormSection>
+      )}
 
       <FormSection
         title="Resume"
@@ -320,9 +355,8 @@ export default function JobApplicationForm({ job }) {
         title="Why join ScaleDesk?"
         description="Help us understand your motivation and what you'd bring to the team."
       >
-        <Field label="Your statement" required hint="Minimum 50 characters">
+        <Field label="Your note" hint="Optional">
           <textarea
-            required
             name="whyJoinUs"
             value={formData.whyJoinUs}
             onChange={handleChange}
@@ -331,9 +365,7 @@ export default function JobApplicationForm({ job }) {
             className={`${inputClass} resize-y min-h-[160px]`}
           />
         </Field>
-        <p className="mt-2 text-xs text-sd-muted text-right">
-          {formData.whyJoinUs.length} characters
-        </p>
+
       </FormSection>
 
       {error ? (

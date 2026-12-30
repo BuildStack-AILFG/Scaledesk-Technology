@@ -8,7 +8,7 @@ import { COMPANY } from "../../../lib/proof";
 function Col({ title, children }) {
   return (
     <div>
-      <p className="mb-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#7fe3ea]">{title}</p>
+      <p className="mb-5 text-[11px] uppercase tracking-[0.1em] text-sd-muted">/{title}</p>
       <ul className="flex flex-col gap-3">{children}</ul>
     </div>
   );
@@ -20,8 +20,8 @@ function FLink({ href, external, children, strong = false }) {
       <SmartLink
         href={href}
         external={external}
-        className={`group inline-flex items-center gap-1.5 text-[15px] transition-colors hover:text-white ${
-          strong ? "font-semibold text-white" : "text-white/65"
+        className={`group inline-flex items-center gap-1.5 text-[14px] transition-colors hover:text-white ${
+          strong ? "font-medium text-sd-violet-hi" : "text-sd-body"
         }`}
       >
         {children}
@@ -45,9 +45,9 @@ function CompanyFacts() {
   ].filter(Boolean);
 
   return (
-    <div className="grid gap-6 rounded-[20px] border border-white/10 bg-white/[0.04] p-6 text-[14px] md:grid-cols-[1fr_1.4fr] md:p-7">
+    <div className="grid gap-6 rounded-[4px] border border-sd-line-strong bg-white/[0.02] p-6 text-[14px] md:grid-cols-[1fr_1.4fr] md:p-7">
       <div>
-        <p className="font-display text-[16px] font-semibold text-white">{COMPANY.legalName}</p>
+        <p className="text-[15px] font-medium text-white">{COMPANY.legalName}</p>
         {reg.length > 0 ? (
           <dl className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-white/60">
             {reg.map((r) => (
@@ -64,7 +64,7 @@ function CompanyFacts() {
       <ul className="flex flex-col gap-2.5 text-white/70 md:items-end md:text-right">
         {contact.map(({ icon: Icon, v, href, sr }) => (
           <li key={v} className="flex max-w-[480px] items-start gap-2.5 md:flex-row-reverse">
-            <Icon size={15} className="mt-[3px] shrink-0 text-[#7fe3ea]" aria-hidden="true" />
+            <Icon size={15} className="mt-[3px] shrink-0 text-sd-violet-hi" aria-hidden="true" />
             {href ? (
               <a href={href} className="transition-colors hover:text-white">
                 {v}
@@ -86,26 +86,26 @@ export default function CorporateFooter({ nav }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative isolate overflow-hidden bg-[#051a3d] text-white">
+    <footer className="sdl-shell relative isolate overflow-hidden border-t border-sd-line bg-sd-bg text-white">
       {/* Backdrop: soft brand glows + faint grid */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_100%_0%,rgba(0,163,176,0.22),transparent_70%),radial-gradient(45%_55%_at_0%_100%,rgba(10,95,190,0.3),transparent_70%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_100%_0%,rgba(139,92,246,0.14),transparent_70%),radial-gradient(45%_55%_at_0%_100%,rgba(91,33,182,0.22),transparent_70%)]"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(70%_60%_at_50%_0%,#000,transparent_80%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(139,92,246,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(139,92,246,0.08)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(70%_70%_at_50%_100%,#000,transparent_80%)]"
       />
 
       <div className="sd-container">
         {/* Link columns */}
         <div className="grid gap-12 pb-14 pt-16 lg:grid-cols-[1.4fr_repeat(5,1fr)] lg:gap-8 lg:pt-20">
           <div className="max-w-xs">
-            <Link href="/" aria-label="ScaleDesk Technology home" className="inline-flex rounded-2xl bg-white px-3 py-2">
+            <Link href="/" aria-label="ScaleDesk Technology home" className="inline-flex">
               <Logo size="sm" />
             </Link>
-            <p className="mt-6 text-[15px] leading-relaxed text-white/65">
-              Platforms and AI agents that help businesses grow their sales, with expert engineers whenever you need more.
+            <p className="mt-6 text-[14px] leading-relaxed text-sd-body">
+              Automation, AI agents and software engineering for businesses that want to scale. Engineered in India, built for the world.
             </p>
             <div className="mt-6 flex items-center gap-2">
               {nav.social.map((s) => (
@@ -115,7 +115,7 @@ export default function CorporateFooter({ nav }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 transition-colors hover:border-white hover:bg-white hover:text-[#061f4a]"
+                  className="flex h-9 w-9 items-center justify-center rounded-[2px] border border-sd-line-strong text-sd-body transition-colors hover:border-sd-violet hover:bg-sd-violet hover:text-white"
                 >
                   <SocialIcon id={s.id} size={15} />
                 </a>
@@ -184,7 +184,7 @@ export default function CorporateFooter({ nav }) {
         <CompanyFacts />
 
         {/* Bottom bar */}
-        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 py-7 text-[14px] text-white/55 md:flex-row md:items-center md:justify-between">
+        <div className="mt-10 flex flex-col gap-4 border-t border-sd-line-strong py-7 text-[13px] text-sd-muted md:flex-row md:items-center md:justify-between">
           <p>
             &copy; {year} {COMPANY.legalName}. All rights reserved.
           </p>

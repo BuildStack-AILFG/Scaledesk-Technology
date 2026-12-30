@@ -3,18 +3,21 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Menu, Search, X } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Menu, Search, X } from "lucide-react";
 import Logo from "./Logo";
 import SmartLink from "./SmartLink";
 import ProductLogo from "./ProductLogo";
 
+/* Services and industries are reached from the footer and the homepage. */
 const TABS = [
-  { key: "platforms", label: "Platforms" },
+  { key: "platforms", label: "Products" },
   { key: "agents", label: "AI Agents" },
-  { key: "services", label: "Services" },
-  { key: "industries", label: "Industries" },
   { key: "insights", label: "Blog" },
-  { key: "company", label: "Company" },
+];
+
+/* Plain links after the menus (the reference's /PRICING /CONTACT US). */
+const LINKS = [
+  { href: "/contact", label: "Contact us" },
 ];
 
 /* ── Desktop panel ─────────────────────────────────────────────────────── */
@@ -24,7 +27,7 @@ function ItemRow({ item }) {
     <SmartLink
       href={item.href}
       external={item.external}
-      className="group flex items-start gap-4 rounded-xl p-3 transition-colors hover:bg-sd-surface"
+      className="group flex items-start gap-4 rounded-[3px] p-3 transition-colors hover:bg-white/[0.04]"
     >
       {item.mark ? (
         <span className="mt-0.5 shrink-0">
@@ -32,7 +35,7 @@ function ItemRow({ item }) {
         </span>
       ) : null}
       <span className="min-w-0">
-        <span className="flex items-center gap-1 text-[16px] font-semibold text-sd-ink group-hover:text-sd-blue">
+        <span className="flex items-center gap-1 text-[15px] font-medium text-sd-ink group-hover:text-sd-violet-hi">
           {item.name}
           {item.external && <ArrowUpRight size={13} className="text-sd-faint" />}
         </span>
@@ -52,7 +55,7 @@ function Aside({ menu }) {
           external={menu.launch.external}
           className="sd-gradient-card block p-6 transition-opacity hover:opacity-95"
         >
-          <span className="rounded-sm bg-white/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
+          <span className="rounded-sm bg-sd-violet px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
             {menu.launch.tag}
           </span>
           <span className="mt-3 block font-display text-[20px] font-semibold leading-snug tracking-tight">
@@ -67,7 +70,7 @@ function Aside({ menu }) {
       {menu.banner && (
         <Link
           href={menu.banner.href}
-          className="block rounded-[20px] border border-sd-line bg-sd-surface p-6 transition-colors hover:border-sd-line-strong"
+          className="block rounded-[4px] border border-sd-line-strong bg-sd-surface p-6 transition-colors hover:border-sd-violet/60"
         >
           <span className="block font-display text-[18px] font-semibold leading-snug tracking-tight text-sd-ink">
             {menu.banner.title}
@@ -107,10 +110,10 @@ function Panel({ menu }) {
                 onMouseEnter={() => setCat(c.id)}
                 onFocus={() => setCat(c.id)}
                 onClick={() => setCat(c.id)}
-                className={`flex w-full items-center justify-between rounded-xl px-3.5 py-3 text-left text-[15px] transition-colors ${
+                className={`flex w-full items-center justify-between rounded-[3px] px-3.5 py-3 text-left text-[15px] transition-colors ${
                   active?.id === c.id
-                    ? "bg-sd-surface font-semibold text-sd-navy"
-                    : "text-sd-body hover:bg-sd-surface"
+                    ? "bg-white/[0.05] font-medium text-white"
+                    : "text-sd-body hover:bg-white/[0.03] hover:text-white"
                 }`}
               >
                 {c.label}
@@ -157,16 +160,16 @@ function SearchPanel({ index, onClose }) {
   }, [q, index]);
 
   return (
-    <div className="sd-mega absolute inset-x-0 top-full border-b border-sd-line bg-white shadow-[0_24px_48px_-12px_rgba(11,27,51,0.18)]">
+    <div className="sd-mega absolute inset-x-0 top-full border-b border-sd-line-strong bg-[#0c0818]/95 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl">
       <div className="mx-auto max-w-[900px] px-6 py-8">
-        <div className="flex items-center gap-3 rounded-xl border border-sd-line-strong bg-sd-surface px-4 py-3 focus-within:border-sd-blue focus-within:bg-white">
+        <div className="flex items-center gap-3 rounded-[3px] border border-sd-line-strong bg-sd-surface px-4 py-3 focus-within:border-sd-violet">
           <Search size={20} className="text-sd-muted" />
           <input
             ref={inputRef}
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search platforms, AI agents and services"
-            className="w-full bg-transparent text-[18px] text-sd-ink placeholder-sd-muted outline-none"
+            className="w-full !border-0 !bg-transparent text-[17px] text-sd-ink placeholder-sd-muted !shadow-none outline-none"
             aria-label="Search the site"
           />
           <button type="button" onClick={onClose} aria-label="Close search" className="text-sd-muted hover:text-sd-ink">
@@ -186,10 +189,10 @@ function SearchPanel({ index, onClose }) {
                   href={r.href}
                   external={r.external}
                   onClick={onClose}
-                  className="flex items-center justify-between rounded-xl px-3 py-2.5 hover:bg-sd-surface"
+                  className="flex items-center justify-between rounded-[3px] px-3 py-2.5 hover:bg-white/[0.04]"
                 >
                   <span className="text-[16px] font-medium text-sd-ink">{r.label}</span>
-                  <span className="rounded-full bg-sd-surface px-2.5 py-0.5 text-[12px] text-sd-muted">{r.group}</span>
+                  <span className="rounded-[2px] border border-sd-line-strong px-2 py-0.5 text-[11px] uppercase tracking-wider text-sd-muted">{r.group}</span>
                 </SmartLink>
               </li>
             ))}
@@ -215,7 +218,7 @@ function MobileDrawer({ nav, onNavigate, drawerRef }) {
   const menu = tabKey ? nav.menus[tabKey] : null;
   const single = menu && menu.rail.length === 1;
   const cat = menu && (single ? menu.rail[0] : menu.rail.find((c) => c.id === catId));
-  const row = "flex w-full items-center justify-between border-b border-sd-line px-1 py-4 text-left text-[17px] font-medium text-sd-ink";
+  const row = "flex w-full items-center justify-between border-b border-sd-line px-1 py-4 text-left text-[14px] uppercase tracking-[0.06em] text-sd-ink";
 
   return (
     <div
@@ -224,13 +227,13 @@ function MobileDrawer({ nav, onNavigate, drawerRef }) {
       role="dialog"
       aria-modal="true"
       aria-label="Site menu"
-      className="fixed inset-x-0 bottom-0 top-[68px] z-40 overflow-y-auto bg-white px-6 pb-10 lg:hidden"
+      className="fixed inset-x-0 bottom-0 top-[68px] z-40 overflow-y-auto bg-sd-bg px-6 pb-10 lg:hidden"
     >
       {stack.length > 0 && (
         <button
           type="button"
           onClick={() => setStack(stack.slice(0, -1))}
-          className="flex items-center gap-1 py-4 text-[15px] font-semibold text-sd-blue"
+          className="flex items-center gap-1 py-4 text-[14px] font-medium text-sd-violet-hi"
         >
           <ChevronLeft size={16} /> Back
         </button>
@@ -242,6 +245,13 @@ function MobileDrawer({ nav, onNavigate, drawerRef }) {
             {t.label}
             <ChevronRight size={18} className="text-sd-faint" />
           </button>
+        ))}
+      {!menu &&
+        [...LINKS, { href: "/about", label: "About us" }, { href: "/careers", label: "Careers" }].map((l) => (
+          <Link key={l.href} href={l.href} onClick={onNavigate} className={row}>
+            {l.label}
+            <ChevronRight size={18} className="text-sd-faint" />
+          </Link>
         ))}
 
       {menu && !single && !catId &&
@@ -277,7 +287,7 @@ function MobileDrawer({ nav, onNavigate, drawerRef }) {
       {!menu && (
         <div className="mt-8 flex flex-col gap-3">
           <Link href={nav.cta.primary.href} onClick={onNavigate} className="sd-btn sd-btn-primary justify-center">
-            {nav.cta.primary.label}
+            Book a demo
           </Link>
           <SmartLink href={nav.cta.signIn.href} external={nav.cta.signIn.external} className="sd-btn sd-btn-outline justify-center">
             {nav.cta.signIn.label}
@@ -389,18 +399,18 @@ export default function CorporateHeader({ nav }) {
       ref={headerRef}
       onMouseLeave={scheduleClose}
       onMouseEnter={cancelClose}
-      className={`sticky top-0 z-50 w-full border-b transition-[background-color,border-color,box-shadow] duration-300 ${
+      className={`sdl-shell sticky top-0 z-50 w-full border-b transition-[background-color,border-color,box-shadow] duration-300 ${
         solid
-          ? "border-sd-line bg-white/90 shadow-[0_6px_24px_-12px_rgba(11,27,51,0.15)] backdrop-blur-xl"
-          : "border-transparent bg-white/0"
+          ? "border-sd-line"
+          : "border-transparent bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-[68px] max-w-[1320px] items-center px-6 lg:px-8">
+      <div className="mx-auto flex h-[68px] max-w-[1280px] items-center px-6 lg:px-10">
         <Link href="/" className="mr-8 shrink-0" aria-label="ScaleDesk Technology home">
-          <Logo size="sm" preload />
+          <Logo size="sm" />
         </Link>
 
-        <nav className="hidden flex-1 items-center lg:flex" aria-label="Primary">
+        <nav className="hidden flex-1 items-center justify-center gap-1 lg:flex" aria-label="Primary">
           {TABS.map((t) => {
             const isOpen = open === t.key;
             return (
@@ -421,43 +431,44 @@ export default function CorporateHeader({ nav }) {
                   setSearchOpen(false);
                   setOpen(t.key);
                 }}
-                className={`relative flex h-[68px] items-center gap-1 px-3 text-[15px] font-medium transition-colors xl:px-3.5 ${
-                  isOpen ? "text-sd-navy" : "text-sd-body hover:text-sd-navy"
+                className={`relative flex h-[68px] items-center px-2.5 text-[12px] uppercase tracking-[0.04em] transition-colors xl:px-3.5 ${
+                  isOpen ? "text-white" : "text-sd-body hover:text-white"
                 }`}
               >
-                {t.label}
-                <ChevronDown size={14} className={`text-sd-faint transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                <span aria-hidden="true">/</span>{t.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-sd-blue transition-opacity ${isOpen ? "opacity-100" : "opacity-0"}`}
+                  className={`absolute inset-x-3 bottom-0 h-px bg-sd-violet shadow-[0_0_12px_#8b5cf6] transition-opacity ${isOpen ? "opacity-100" : "opacity-0"}`}
                 />
               </button>
             );
           })}
+          {LINKS.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              onMouseEnter={() => setOpen(null)}
+              aria-current={pathname === l.href ? "page" : undefined}
+              className={`relative flex h-[68px] items-center px-2.5 text-[12px] uppercase tracking-[0.04em] transition-colors xl:px-3.5 ${
+                pathname === l.href ? "text-white" : "text-sd-body hover:text-white"
+              }`}
+            >
+              <span aria-hidden="true">/</span>
+              {l.label}
+            </Link>
+          ))}
         </nav>
 
-        <div className="ml-auto hidden items-center gap-5 lg:flex">
-          <button
-            type="button"
-            aria-label="Search"
-            aria-expanded={searchOpen}
-            onClick={() => {
-              setOpen(null);
-              setSearchOpen((v) => !v);
-            }}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-sd-body transition-colors hover:bg-sd-surface hover:text-sd-navy"
-          >
-            <Search size={19} strokeWidth={1.8} />
-          </button>
+        <div className="hidden items-center gap-2.5 lg:flex">
           <SmartLink
             href={nav.cta.signIn.href}
             external={nav.cta.signIn.external}
-            className="text-[15px] font-medium text-sd-body transition-colors hover:text-sd-navy"
+            className="sd-btn sd-btn-outline sd-btn-sm"
           >
             Sign in
           </SmartLink>
-          <SmartLink href={nav.cta.primary.href} external={nav.cta.primary.external} className="sd-btn sd-btn-primary sd-btn-sm">
-            Talk to us
+          <SmartLink href={nav.cta.primary.href} external={nav.cta.primary.external} className="sd-btn sd-btn-violet sd-btn-sm">
+            Book a demo
           </SmartLink>
         </div>
 
@@ -465,7 +476,7 @@ export default function CorporateHeader({ nav }) {
           ref={toggleRef}
           type="button"
           aria-controls="mobile-drawer"
-          className="ml-auto flex h-11 w-11 items-center justify-center rounded-xl text-sd-ink lg:hidden"
+          className="ml-auto flex h-11 w-11 items-center justify-center rounded-[3px] text-sd-ink lg:hidden"
           onClick={() => setMobileOpen((v) => !v)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
@@ -478,7 +489,7 @@ export default function CorporateHeader({ nav }) {
         <div
           id="mega-panel"
           onMouseEnter={cancelClose}
-          className="sd-mega absolute inset-x-0 top-full hidden border-b border-sd-line bg-white shadow-[0_24px_48px_-12px_rgba(11,27,51,0.18)] lg:block"
+          className="sd-mega absolute inset-x-0 top-full hidden border-b border-sd-line-strong bg-[#0c0818]/95 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl lg:block"
         >
           <div className="mx-auto max-w-[1300px] px-6 py-7">
             <Panel key={open} menu={menu} />

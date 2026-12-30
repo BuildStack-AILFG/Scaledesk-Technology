@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { fill, tone } from "../../../lib/images";
+import { fill, frameRatio, tone } from "../../../lib/images";
 
 /**
  * Hero photo in a white frame with a deep soft shadow, optionally sitting on a
@@ -15,7 +15,10 @@ export default function FramedPhoto({ name, position = "center 40%", glow, prelo
           style={{ background: `radial-gradient(60% 60% at 70% 30%, ${glow}33, transparent 70%)` }}
         />
       )}
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] border-[6px] border-white bg-white shadow-[0_10px_24px_-6px_rgba(11,27,51,0.1),0_40px_80px_-28px_rgba(11,27,51,0.35)]">
+      <div
+        style={{ aspectRatio: frameRatio(name) }}
+        className="relative overflow-hidden rounded-[24px] border-[6px] border-white bg-white shadow-[0_10px_24px_-6px_rgba(11,27,51,0.1),0_40px_80px_-28px_rgba(11,27,51,0.35)]"
+      >
         <div className={`absolute inset-0 overflow-hidden rounded-[18px] ${tone(name)}`}>
           <Image {...fill(name, position)} preload={preload} sizes={sizes} />
         </div>

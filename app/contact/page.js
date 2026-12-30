@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import JsonLd from "../components/seo/JsonLd";
 import Reveal from "../components/shell/Reveal";
 import PageHero from "../components/pages/PageHero";
@@ -52,11 +52,11 @@ export default function ContactPage() {
         />
         <section className="bg-white pb-20 pt-4 lg:pb-28">
           <div className="sd-container grid gap-6 lg:grid-cols-[1.45fr_1fr]">
-            <Reveal>
+            <Reveal className="min-w-0">
               <ContactForm email={email} />
             </Reveal>
 
-            <Reveal delay={100} className="flex flex-col gap-6">
+            <Reveal delay={100} className="flex min-w-0 flex-col gap-6">
               <div className="sd-navy-band on-dark flex flex-col gap-6 !rounded-[20px] p-7 sm:p-9">
                 <div>
                   <h2 className="font-display text-[22px] font-bold tracking-tight">Get in touch</h2>
@@ -71,6 +71,18 @@ export default function ContactPage() {
                   <InfoRow icon={Phone} label="Phone">
                     <a href={`tel:${COMPANY.phone.replace(/\s+/g, "")}`} className="hover:underline">
                       {COMPANY.phone}
+                    </a>
+                  </InfoRow>
+                )}
+                {COMPANY.phone && (
+                  <InfoRow icon={MessageCircle} label="WhatsApp">
+                    <a
+                      href={`https://wa.me/${COMPANY.phone.replace(/\D/g, "")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:underline"
+                    >
+                      Chat with us on WhatsApp
                     </a>
                   </InfoRow>
                 )}

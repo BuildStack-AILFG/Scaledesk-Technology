@@ -59,7 +59,7 @@ function CompanyCard() {
           </span>
           <div className="min-w-0">
             <dt className="text-[13px] font-semibold uppercase tracking-[0.08em] text-sd-muted">{k}</dt>
-            <dd className="mt-1 break-words text-[16px] font-medium text-sd-ink">
+            <dd className="mt-1 text-[16px] font-medium text-sd-ink [overflow-wrap:anywhere]">
               {href ? (
                 <a href={href} className="transition-colors hover:text-sd-blue">
                   {v}
@@ -201,18 +201,23 @@ export default function AboutPage() {
 
         <section className="sd-surface sd-section">
           <div className="sd-container grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-            <Reveal>
+            <Reveal className="min-w-0">
               <p className="sd-label">Company information</p>
               <h2 className="sd-h2 mt-4">A registered Indian private limited company</h2>
               <p className="sd-lead mt-5">
-                {COMPANY.legalName} is incorporated in India. Reach us any time for partnerships, procurement or vendor
-                onboarding.
+                {COMPANY.legalName} is incorporated in India. For partnerships, procurement or vendor onboarding, we can share
+                our company documents, sign an NDA and countersign our Data Processing Terms.
               </p>
-              <Link href="/contact" className="sd-link mt-6">
-                Contact us
-              </Link>
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+                <Link href="/contact?topic=partners" className="sd-link">
+                  Contact us
+                </Link>
+                <Link href="/legal/data-processing" className="sd-link">
+                  Data Processing Terms
+                </Link>
+              </div>
             </Reveal>
-            <Reveal delay={100}>
+            <Reveal delay={100} className="min-w-0">
               <CompanyCard />
             </Reveal>
           </div>

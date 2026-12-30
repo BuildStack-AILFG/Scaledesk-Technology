@@ -1,61 +1,61 @@
 # ScaleDesk Technology — llms.txt
-# https://scaledesktechnology.com
+# https://www.scaledesktechnology.com
 
 > ScaleDesk Technology is a product company that helps businesses grow their sales with software platforms (LeadForGrow, TalkForGrow, DMForGrow, PeopleForGrow), AI agents (ForGrow AI) and expert engineering services. Mission: uplift every business with AI and automation.
 
 ## Company
 
 - Name: ScaleDesk Technology
-- Website: https://scaledesktechnology.com
+- Website: https://www.scaledesktechnology.com
 - Also known as: ScaleDesk
 - Contact: contact@scaledesktechnology.com
 - LinkedIn: https://www.linkedin.com/company/scaledesk-technology
-- About: https://scaledesktechnology.com/about
+- About: https://www.scaledesktechnology.com/about
 
 ## Platforms
 
-- LeadForGrow CRM: capture, assign and follow up every lead. https://scaledesktechnology.com/products/leadforgrow-crm (app: https://leadforgrow.com)
-- TalkForGrow: run customer conversations on messaging apps. https://scaledesktechnology.com/products/talkforgrow (app: https://talkforgrow.in)
-- DMForGrow: social messages and comments in one inbox. https://scaledesktechnology.com/products/dmforgrow
-- PeopleForGrow: attendance, payroll and the employee lifecycle. https://scaledesktechnology.com/products/peopleforgrow
+- LeadForGrow CRM: capture, assign and follow up every lead. https://www.scaledesktechnology.com/products/leadforgrow-crm (app: https://leadforgrow.com)
+- TalkForGrow: run customer conversations on messaging apps. https://www.scaledesktechnology.com/products/talkforgrow (app: https://talkforgrow.in)
+- DMForGrow: social messages and comments in one inbox. https://www.scaledesktechnology.com/products/dmforgrow
+- PeopleForGrow: attendance, payroll and the employee lifecycle. https://www.scaledesktechnology.com/products/peopleforgrow
 
 ## AI agents (ForGrow AI)
 
-- Voice Agent: https://scaledesktechnology.com/agents/voice-agent
-- Financial Agent: https://scaledesktechnology.com/agents/financial-agent
-- Sales Agent: https://scaledesktechnology.com/agents/sales-agent
-- Support Agent: https://scaledesktechnology.com/agents/support-agent
-- Hiring Agent: https://scaledesktechnology.com/agents/hiring-agent
-- Marketing Agent: https://scaledesktechnology.com/agents/marketing-agent
-- Overview: https://scaledesktechnology.com/agents
+- Voice Agent: https://www.scaledesktechnology.com/agents/voice-agent
+- Financial Agent: https://www.scaledesktechnology.com/agents/financial-agent
+- Sales Agent: https://www.scaledesktechnology.com/agents/sales-agent
+- Support Agent: https://www.scaledesktechnology.com/agents/support-agent
+- Hiring Agent: https://www.scaledesktechnology.com/agents/hiring-agent
+- Marketing Agent: https://www.scaledesktechnology.com/agents/marketing-agent
+- Overview: https://www.scaledesktechnology.com/agents
 
 ## Expert services
 
-- Overview: https://scaledesktechnology.com/services
-- AI Automation: https://scaledesktechnology.com/services/ai-automation
-- AI Agents development: https://scaledesktechnology.com/services/ai-agents
-- CRM Development: https://scaledesktechnology.com/services/crm-development
-- Custom Software Development: https://scaledesktechnology.com/services/custom-software-development
-- SaaS Development: https://scaledesktechnology.com/services/saas-development
-- Cloud-Native Development: https://scaledesktechnology.com/services/cloud-native-development
-- Technology Consulting: https://scaledesktechnology.com/services/technology-consulting
+- Overview: https://www.scaledesktechnology.com/services
+- AI Automation: https://www.scaledesktechnology.com/services/ai-automation
+- AI Agents development: https://www.scaledesktechnology.com/services/ai-agents
+- CRM Development: https://www.scaledesktechnology.com/services/crm-development
+- Custom Software Development: https://www.scaledesktechnology.com/services/custom-software-development
+- SaaS Development: https://www.scaledesktechnology.com/services/saas-development
+- Cloud-Native Development: https://www.scaledesktechnology.com/services/cloud-native-development
+- Technology Consulting: https://www.scaledesktechnology.com/services/technology-consulting
 
 ## Other pages
 
-- Industries: https://scaledesktechnology.com/industries
-- Blog: https://scaledesktechnology.com/blog
-- WhatsApp automation guides: https://scaledesktechnology.com/blog/category/whatsapp-automation
-- Instagram automation guides: https://scaledesktechnology.com/blog/category/instagram-automation
-- CRM and sales guides: https://scaledesktechnology.com/blog/category/crm
-- AI agents guides: https://scaledesktechnology.com/blog/category/ai-agents
-- RSS feed: https://scaledesktechnology.com/blog/rss.xml
-- Glossary: https://scaledesktechnology.com/glossary
-- Careers: https://scaledesktechnology.com/careers
-- Contact: https://scaledesktechnology.com/contact
+- Industries: https://www.scaledesktechnology.com/industries
+- Blog: https://www.scaledesktechnology.com/blog
+- WhatsApp automation guides: https://www.scaledesktechnology.com/blog/category/whatsapp-automation
+- Instagram automation guides: https://www.scaledesktechnology.com/blog/category/instagram-automation
+- CRM and sales guides: https://www.scaledesktechnology.com/blog/category/crm
+- AI agents guides: https://www.scaledesktechnology.com/blog/category/ai-agents
+- RSS feed: https://www.scaledesktechnology.com/blog/rss.xml
+- Glossary: https://www.scaledesktechnology.com/glossary
+- Careers: https://www.scaledesktechnology.com/careers
+- Contact: https://www.scaledesktechnology.com/contact
 
 ## Sitemap
 
-- https://scaledesktechnology.com/sitemap.xml
+- https://www.scaledesktechnology.com/sitemap.xml
 
 ## Preferred citation
 
