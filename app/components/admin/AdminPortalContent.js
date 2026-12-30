@@ -584,6 +584,9 @@ export default function AdminPortalContent() {
                 Employees ({employees.length})
               </button>
             </div>
+            <Link href="/admin/certificates" className="text-sm text-zinc-400 hover:text-white">
+              Certificates
+            </Link>
             <Link href="/careers/opportunities" className="text-sm text-zinc-400 hover:text-white">
               Careers page
             </Link>
